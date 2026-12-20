@@ -1,10 +1,12 @@
+import { useState } from 'react';
+import { SignInScreen } from './components/SignInScreen';
+
 export default function App() {
+  const [email, setEmail] = useState<string | null>(null);
+  if (!email) return <SignInScreen onSignIn={setEmail} />;
   return (
-    <main className="flex min-h-screen items-center justify-center bg-slate-50 text-slate-900">
-      <div className="text-center">
-        <h1 className="text-3xl font-semibold">ApplyTrail</h1>
-        <p className="mt-2 text-sm text-slate-500">Job application tracker</p>
-      </div>
+    <main className="flex min-h-screen items-center justify-center bg-slate-50 text-sm text-slate-500">
+      Workspace for {email} is under construction.
     </main>
   );
 }
