@@ -21,6 +21,7 @@ import { parseCsvToJobs } from './utils/csv';
 import { createDefaultSettings } from './utils/seedData';
 import { SignInScreen } from './components/SignInScreen';
 import { AppShell } from './components/AppShell';
+import { AddJobModal } from './components/AddJobModal';
 
 // Lazy-load secondary views so initial load stays fast and light
 
@@ -663,7 +664,18 @@ export default function App() {
         </Suspense>
       </AppShell>
 
-      {/* Add-job modal arrives with the jobs feature. */}
+      <AddJobModal
+        open={addModalOpen}
+        defaultStatus={addDefaultStatus}
+        prefill={addPrefill}
+        defaultResumeVersion={workspace.settings.defaultResumeVersion}
+        resumeVersions={workspace.settings.resumeVersions}
+        onClose={() => {
+          setAddModalOpen(false);
+          setAddPrefill(null);
+        }}
+        onSave={handleSaveNewJob}
+      />
 
       {selectedJob && null}
 
