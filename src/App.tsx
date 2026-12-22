@@ -21,6 +21,7 @@ import { parseCsvToJobs } from './utils/csv';
 import { createDefaultSettings } from './utils/seedData';
 import { SignInScreen } from './components/SignInScreen';
 import { AppShell } from './components/AppShell';
+import { DashboardView } from './components/DashboardView';
 import { AddJobModal } from './components/AddJobModal';
 
 // Lazy-load secondary views so initial load stays fast and light
@@ -647,7 +648,24 @@ export default function App() {
         onToggleDarkMode={() => handleUpdateSettings({ darkMode: !workspace.settings.darkMode })}
         reminderAlertCount={reminderAlertCount}
       >
-        {activeView === 'dashboard' && (<div className="rounded-xl border border-slate-200 bg-white p-6 text-sm text-slate-500 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400">Dashboard</div>)}
+        {activeView === 'dashboard' && (
+          <DashboardView
+            jobs={workspace.jobs}
+            reminders={workspace.reminders}
+            settings={workspace.settings}
+            onQuickCreate={handleQuickCreate}
+            onOpenAddModal={() => {
+              setAddDefaultStatus('Applied');
+              setAddPrefill(null);
+              setAddModalOpen(true);
+            }}
+            onSelectJob={setSelectedJobId}
+            onNavigate={navigateTo}
+            onMarkReminderDone={handleMarkReminderDone}
+            onSnoozeReminder={handleSnoozeReminder}
+            onClearSampleData={handleClearSampleData}
+          />
+        )}
 
         <Suspense fallback={<ViewSkeleton />}>
           {activeView === 'board' && (<div className="rounded-xl border border-slate-200 bg-white p-6 text-sm text-slate-500 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400">Board</div>)}
