@@ -25,6 +25,7 @@ import { DashboardView } from './components/DashboardView';
 import { AddJobModal } from './components/AddJobModal';
 
 // Lazy-load secondary views so initial load stays fast and light
+import { BoardView } from './components/BoardView';
 
 const VIEW_TO_PATH: Record<ViewId, string> = {
   dashboard: '/',
@@ -668,7 +669,20 @@ export default function App() {
         )}
 
         <Suspense fallback={<ViewSkeleton />}>
-          {activeView === 'board' && (<div className="rounded-xl border border-slate-200 bg-white p-6 text-sm text-slate-500 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400">Board</div>)}
+          {activeView === 'board' && (
+            <BoardView
+              jobs={workspace.jobs}
+              searchQuery={searchQuery}
+              settings={workspace.settings}
+              onMoveJob={handleMoveJob}
+              onSelectJob={setSelectedJobId}
+              onOpenAddModal={(status = 'Wishlist') => {
+                setAddDefaultStatus(status);
+                setAddPrefill(null);
+                setAddModalOpen(true);
+              }}
+            />
+          )}
 
           {activeView === 'jobs' && (<div className="rounded-xl border border-slate-200 bg-white p-6 text-sm text-slate-500 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400">Jobs</div>)}
 
