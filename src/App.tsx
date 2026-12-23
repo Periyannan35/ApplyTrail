@@ -26,6 +26,7 @@ import { AddJobModal } from './components/AddJobModal';
 
 // Lazy-load secondary views so initial load stays fast and light
 import { BoardView } from './components/BoardView';
+import { JobsTableView } from './components/JobsTableView';
 
 const VIEW_TO_PATH: Record<ViewId, string> = {
   dashboard: '/',
@@ -684,7 +685,23 @@ export default function App() {
             />
           )}
 
-          {activeView === 'jobs' && (<div className="rounded-xl border border-slate-200 bg-white p-6 text-sm text-slate-500 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400">Jobs</div>)}
+          {activeView === 'jobs' && (
+            <JobsTableView
+              jobs={workspace.jobs}
+              searchQuery={searchQuery}
+              onSearchChange={setSearchQuery}
+              settings={workspace.settings}
+              onSelectJob={setSelectedJobId}
+              onMoveJob={handleMoveJob}
+              onQuickCreate={handleQuickCreate}
+              onOpenAddModal={() => {
+                setAddDefaultStatus('Applied');
+                setAddPrefill(null);
+                setAddModalOpen(true);
+              }}
+              onImportCsvFile={handleImportCsvFile}
+            />
+          )}
 
           {activeView === 'calendar' && (<div className="rounded-xl border border-slate-200 bg-white p-6 text-sm text-slate-500 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400">Calendar</div>)}
 
