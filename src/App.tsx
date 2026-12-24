@@ -27,6 +27,7 @@ import { AddJobModal } from './components/AddJobModal';
 // Lazy-load secondary views so initial load stays fast and light
 import { BoardView } from './components/BoardView';
 import { JobsTableView } from './components/JobsTableView';
+import { CalendarView } from './components/CalendarView';
 
 const VIEW_TO_PATH: Record<ViewId, string> = {
   dashboard: '/',
@@ -703,7 +704,18 @@ export default function App() {
             />
           )}
 
-          {activeView === 'calendar' && (<div className="rounded-xl border border-slate-200 bg-white p-6 text-sm text-slate-500 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400">Calendar</div>)}
+          {activeView === 'calendar' && (
+            <CalendarView
+              jobs={workspace.jobs}
+              reminders={workspace.reminders}
+              onSelectJob={setSelectedJobId}
+              onOpenAddModal={() => {
+                setAddDefaultStatus('Wishlist');
+                setAddPrefill(null);
+                setAddModalOpen(true);
+              }}
+            />
+          )}
 
           {activeView === 'reminders' && (<div className="rounded-xl border border-slate-200 bg-white p-6 text-sm text-slate-500 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400">Reminders</div>)}
 
