@@ -31,6 +31,7 @@ import { JobsTableView } from './components/JobsTableView';
 import { CalendarView } from './components/CalendarView';
 import { RemindersView } from './components/RemindersView';
 import { AiImportView } from './components/AiImportView';
+import { JobDetailDrawer } from './components/JobDetailDrawer';
 
 const VIEW_TO_PATH: Record<ViewId, string> = {
   dashboard: '/',
@@ -765,7 +766,18 @@ export default function App() {
         onSave={handleSaveNewJob}
       />
 
-      {selectedJob && null}
+      {selectedJob && (
+        <Suspense fallback={null}>
+          <JobDetailDrawer
+            job={selectedJob}
+            settings={workspace.settings}
+            onClose={() => setSelectedJobId(null)}
+            onUpdateJob={handleUpdateJob}
+            onMoveJob={handleMoveJob}
+            onDeleteJob={handleDeleteJob}
+          />
+        </Suspense>
+      )}
 
       
 
