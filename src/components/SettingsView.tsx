@@ -15,6 +15,7 @@ import { Job, ResumeVersion, UserSettings } from '../types';
 import { exportJobsToCsv } from '../utils/csv';
 import { computeResumeStats } from '../utils/resumes';
 import { makeId } from '../utils/dates';
+import { PWAInstallButton } from './PWAInstallButton';
 
 interface SettingsViewProps {
   email: string;
@@ -493,6 +494,7 @@ export function SettingsView({
             </p>
           </div>
           <div className="flex items-center gap-2">
+            <PWAInstallButton />
             <button
               type="button"
               onClick={() => handleField('darkMode', !settings.darkMode)}

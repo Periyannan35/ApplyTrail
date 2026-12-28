@@ -18,6 +18,7 @@ import {
   X,
 } from 'lucide-react';
 import { SyncState, ViewId } from '../types';
+import { PWAInstallButton } from './PWAInstallButton';
 
 interface AppShellProps {
   activeView: ViewId;
@@ -147,6 +148,8 @@ export function AppShell({
               )}
             </div>
           </div>
+
+          <PWAInstallButton compact />
 
           <button
             type="button"
