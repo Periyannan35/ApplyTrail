@@ -31,6 +31,7 @@ import { JobsTableView } from './components/JobsTableView';
 import { CalendarView } from './components/CalendarView';
 import { RemindersView } from './components/RemindersView';
 import { AiImportView } from './components/AiImportView';
+import { SettingsView } from './components/SettingsView';
 import { JobDetailDrawer } from './components/JobDetailDrawer';
 
 const VIEW_TO_PATH: Record<ViewId, string> = {
@@ -749,7 +750,22 @@ export default function App() {
             />
           )}
 
-          {activeView === 'settings' && (<div className="rounded-xl border border-slate-200 bg-white p-6 text-sm text-slate-500 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400">Settings</div>)}
+          {activeView === 'settings' && (
+            <SettingsView
+              email={workspace.email}
+              jobs={workspace.jobs}
+              settings={workspace.settings}
+              aiConfigured={aiConfigured}
+              onUpdateSettings={handleUpdateSettings}
+              onRenameResumeVersion={handleRenameResumeVersion}
+              onClearSampleData={handleClearSampleData}
+              onResetWorkspace={handleResetWorkspace}
+              onImportCsvFile={handleImportCsvFile}
+              onRestoreBackupFile={handleRestoreBackupFile}
+              onExportBackup={handleExportBackup}
+              onSignOut={handleSignOut}
+            />
+          )}
         </Suspense>
       </AppShell>
 
