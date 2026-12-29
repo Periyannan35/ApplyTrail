@@ -24,6 +24,7 @@ import { SignInScreen } from './components/SignInScreen';
 import { AppShell } from './components/AppShell';
 import { DashboardView } from './components/DashboardView';
 import { AddJobModal } from './components/AddJobModal';
+import { OfflineIndicator } from './components/OfflineIndicator';
 
 // Lazy-load secondary views so initial load stays fast and light
 import { BoardView } from './components/BoardView';
@@ -795,7 +796,7 @@ export default function App() {
         </Suspense>
       )}
 
-      
+      <OfflineIndicator />
 
       {/* Transient Toast */}
       {toast && (
