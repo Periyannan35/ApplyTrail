@@ -27,13 +27,27 @@ import { AddJobModal } from './components/AddJobModal';
 import { OfflineIndicator } from './components/OfflineIndicator';
 
 // Lazy-load secondary views so initial load stays fast and light
-import { BoardView } from './components/BoardView';
-import { JobsTableView } from './components/JobsTableView';
-import { CalendarView } from './components/CalendarView';
-import { RemindersView } from './components/RemindersView';
-import { AiImportView } from './components/AiImportView';
-import { SettingsView } from './components/SettingsView';
-import { JobDetailDrawer } from './components/JobDetailDrawer';
+const BoardView = lazy(() =>
+  import('./components/BoardView').then((m) => ({ default: m.BoardView }))
+);
+const JobsTableView = lazy(() =>
+  import('./components/JobsTableView').then((m) => ({ default: m.JobsTableView }))
+);
+const CalendarView = lazy(() =>
+  import('./components/CalendarView').then((m) => ({ default: m.CalendarView }))
+);
+const RemindersView = lazy(() =>
+  import('./components/RemindersView').then((m) => ({ default: m.RemindersView }))
+);
+const AiImportView = lazy(() =>
+  import('./components/AiImportView').then((m) => ({ default: m.AiImportView }))
+);
+const SettingsView = lazy(() =>
+  import('./components/SettingsView').then((m) => ({ default: m.SettingsView }))
+);
+const JobDetailDrawer = lazy(() =>
+  import('./components/JobDetailDrawer').then((m) => ({ default: m.JobDetailDrawer }))
+);
 
 const VIEW_TO_PATH: Record<ViewId, string> = {
   dashboard: '/',
