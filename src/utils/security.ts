@@ -1,7 +1,11 @@
+/**
+ * Allow only explicit http(s) URLs for external job links so pasted or
+ * CSV-imported values cannot trigger javascript: or data: navigation.
+ */
 export function safeExternalUrl(raw: string | undefined | null): string | null {
   if (!raw || typeof raw !== 'string') return null;
   const trimmed = raw.trim();
-  if (!trimmed) return null;
+  if (!trimmed || trimmed.length > 2048) return null;
   try {
     const parsed = new URL(trimmed);
     if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
@@ -13,9 +17,13 @@ export function safeExternalUrl(raw: string | undefined | null): string | null {
   }
 }
 
+/**
+ * Normalize CSV cell text and neutralize spreadsheet formula prefixes
+ * (including values preceded by whitespace).
+ */
 export function escapeSafeCsvCell(value: string): string {
   const raw = String(value ?? '');
-  const neutralized = /^[=+\-@\t\r]/.test(raw) ? `'${raw}` : raw;
+  const neutralized = /^\s*[=+\-@\t\r]/.test(raw) ? `'${raw}` : raw;
   if (/[",\n\r]/.test(neutralized)) {
     return `"${neutralized.replace(/"/g, '""')}"`;
   }
