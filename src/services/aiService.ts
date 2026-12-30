@@ -14,6 +14,8 @@ import {
 } from '../utils/localAi';
 import { safeExternalUrl } from '../utils/security';
 
+const REQUEST_TIMEOUT_MS = 25_000;
+
 function isOffline(): boolean {
   return typeof navigator !== 'undefined' && navigator.onLine === false;
 }
@@ -25,10 +27,14 @@ async function postJson<T>(url: string, body: Record<string, unknown>): Promise<
     throw err;
   }
 
+  const controller = new AbortController();
+  const timer = globalThis.setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+  try {
     const res = await fetch(url, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(body),
+      signal: controller.signal,
     });
     const data = await res.json().catch(() => ({}));
     if (!res.ok) {
@@ -41,6 +47,9 @@ async function postJson<T>(url: string, body: Record<string, unknown>): Promise<
       throw err;
     }
     return data as T;
+  } finally {
+    globalThis.clearTimeout(timer);
+  }
 }
 
 function fallbackReason(err: unknown, verb: string): string {
@@ -49,6 +58,7 @@ function fallbackReason(err: unknown, verb: string): string {
   if (code === 'OFFLINE') return `${verb} locally — you are currently offline.`;
   if (code === 'MISSING_API_KEY') return `${verb} locally — AI API key is not configured.`;
   if (code === 'RATE_LIMITED') return `${verb} locally — AI rate limit reached.`;
+  if (code === 'TIMEOUT') return `${verb} locally — AI request timed out.`;
   return `${verb} locally — AI endpoint unavailable.`;
 }
 
