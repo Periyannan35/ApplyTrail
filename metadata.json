@@ -1,0 +1,6 @@
+{
+  "name": "RoleTrail",
+  "description": "Fast, clean AI-powered job and internship application tracker with automatic reminders, pipeline board, calendar, and smart email parsing.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
