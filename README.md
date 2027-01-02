@@ -248,7 +248,7 @@ Verified commands from `package.json`:
 
 ## Contributing
 
-Contributions are welcome. Before opening a pull request:
+Contributions are welcome, Before opening a pull request:
 
 1. Fork the repository and create a feature branch (`git checkout -b feat/your-feature`).
 2. Run all checks (`npm run lint && npm test && npm run build`).
