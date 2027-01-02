@@ -257,8 +257,8 @@ Contributions are welcome. Before opening a pull request:
 
 ## Author
 
-- **Periyannan M** — GitHub: [@Periyannan35](mailto:periyannanmarch@gmail.com)
-- **Designed & built by Vaelqir** · Contact: [vaelqir.designs@gmail.com](mailto:vaelqir.designs@gmail.com)
+- **Periyannan M** — [GitHub](https://github.com/Periyannan35) · [LinkedIn](https://www.linkedin.com/in/periy35) · [Email](mailto:periyannanmarch@gmail.com)
+- **Designed & built by Vaelqir** — [vaelqir.designs@gmail.com](mailto:vaelqir.designs@gmail.com)
 
 ## License
 
